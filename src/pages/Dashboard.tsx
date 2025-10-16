@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
-import { TrendingUp, Target, Zap, Award, BookOpen, FlaskConical, Calculator, Dna } from "lucide-react";
+import { TrendingUp, Target, Zap, Award, BookOpen, FlaskConical, Calculator, Dna, Flame } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 
@@ -62,7 +62,7 @@ const Dashboard = () => {
       </div>
 
       {/* Performance Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         <Card className="glass-card border-border/50">
           <CardHeader>
             <div className="flex items-center justify-between">
@@ -91,6 +91,22 @@ const Dashboard = () => {
             <Progress value={75} className="h-2" />
             <p className="text-sm text-muted-foreground mt-2">
               Strategy: Efficient
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card className="glass-card border-border/50">
+          <CardHeader>
+            <div className="flex items-center justify-between">
+              <CardTitle className="text-lg">Daily Streak</CardTitle>
+              <Flame className="w-5 h-5 text-destructive" />
+            </div>
+          </CardHeader>
+          <CardContent>
+            <div className="text-4xl font-bold gradient-text mb-2">12 Days</div>
+            <Progress value={80} className="h-2" />
+            <p className="text-sm text-muted-foreground mt-2">
+              Keep it up! 🔥
             </p>
           </CardContent>
         </Card>

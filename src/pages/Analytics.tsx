@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { TrendingUp, Target, Zap, Brain } from "lucide-react";
 import { useEffect, useState } from "react";
+import { LineChart, Line, PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts";
 
 const Analytics = () => {
   const [examType, setExamType] = useState<"JEE" | "NEET">("JEE");
@@ -13,6 +14,31 @@ const Analytics = () => {
   const jeeSubjects = ["Mathematics", "Physics", "Chemistry"];
   const neetSubjects = ["Biology", "Physics", "Chemistry"];
   const subjects = examType === "JEE" ? jeeSubjects : neetSubjects;
+
+  // Emotional profile data (time series)
+  const emotionalData = [
+    { time: "0-10min", focus: 85, stress: 20, confusion: 15 },
+    { time: "10-20min", focus: 78, stress: 35, confusion: 25 },
+    { time: "20-30min", focus: 70, stress: 45, confusion: 35 },
+    { time: "30-40min", focus: 75, stress: 40, confusion: 30 },
+    { time: "40-50min", focus: 80, stress: 30, confusion: 20 },
+    { time: "50-60min", focus: 82, stress: 25, confusion: 18 },
+  ];
+
+  // Strategy distribution data
+  const strategyData = [
+    { name: "Efficient", value: 65, color: "hsl(var(--success))" },
+    { name: "Trial & Error", value: 25, color: "hsl(var(--warning))" },
+    { name: "Guessing", value: 10, color: "hsl(var(--destructive))" },
+  ];
+
+  // Weekly progress data
+  const weeklyData = [
+    { week: "Week 1", score: 68 },
+    { week: "Week 2", score: 72 },
+    { week: "Week 3", score: 78 },
+    { week: "Week 4", score: 82 },
+  ];
 
   return (
     <div className="space-y-8 animate-slide-up">
@@ -99,6 +125,89 @@ const Analytics = () => {
           </div>
         </CardContent>
       </Card>
+
+      {/* Emotional Profile (Time Series) */}
+      <Card className="glass-card border-border/50">
+        <CardHeader>
+          <CardTitle>Emotional Profile During Last Test</CardTitle>
+          <p className="text-sm text-muted-foreground">Track cognitive states throughout the test duration</p>
+        </CardHeader>
+        <CardContent>
+          <ResponsiveContainer width="100%" height={300}>
+            <LineChart data={emotionalData}>
+              <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+              <XAxis dataKey="time" stroke="hsl(var(--muted-foreground))" />
+              <YAxis stroke="hsl(var(--muted-foreground))" />
+              <Tooltip 
+                contentStyle={{ 
+                  backgroundColor: "hsl(var(--card))", 
+                  border: "1px solid hsl(var(--border))",
+                  borderRadius: "0.5rem"
+                }} 
+              />
+              <Legend />
+              <Line type="monotone" dataKey="focus" stroke="hsl(var(--success))" strokeWidth={2} name="Focus" />
+              <Line type="monotone" dataKey="stress" stroke="hsl(var(--destructive))" strokeWidth={2} name="Stress" />
+              <Line type="monotone" dataKey="confusion" stroke="hsl(var(--warning))" strokeWidth={2} name="Confusion" />
+            </LineChart>
+          </ResponsiveContainer>
+        </CardContent>
+      </Card>
+
+      {/* Strategy Distribution Pie Chart */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <Card className="glass-card border-border/50">
+          <CardHeader>
+            <CardTitle>Strategy Distribution</CardTitle>
+            <p className="text-sm text-muted-foreground">Overall problem-solving approach</p>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={300}>
+              <PieChart>
+                <Pie
+                  data={strategyData}
+                  cx="50%"
+                  cy="50%"
+                  labelLine={false}
+                  label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
+                  outerRadius={80}
+                  fill="#8884d8"
+                  dataKey="value"
+                >
+                  {strategyData.map((entry, index) => (
+                    <Cell key={`cell-${index}`} fill={entry.color} />
+                  ))}
+                </Pie>
+                <Tooltip />
+              </PieChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+
+        <Card className="glass-card border-border/50">
+          <CardHeader>
+            <CardTitle>Weekly Progress Trend</CardTitle>
+            <p className="text-sm text-muted-foreground">Performance improvement over time</p>
+          </CardHeader>
+          <CardContent>
+            <ResponsiveContainer width="100%" height={300}>
+              <BarChart data={weeklyData}>
+                <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                <XAxis dataKey="week" stroke="hsl(var(--muted-foreground))" />
+                <YAxis stroke="hsl(var(--muted-foreground))" />
+                <Tooltip 
+                  contentStyle={{ 
+                    backgroundColor: "hsl(var(--card))", 
+                    border: "1px solid hsl(var(--border))",
+                    borderRadius: "0.5rem"
+                  }} 
+                />
+                <Bar dataKey="score" fill="hsl(var(--primary))" name="Score %" />
+              </BarChart>
+            </ResponsiveContainer>
+          </CardContent>
+        </Card>
+      </div>
 
       {/* Recent Tests */}
       <Card className="glass-card border-border/50">

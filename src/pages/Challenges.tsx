@@ -12,6 +12,20 @@ const Challenges = () => {
         </p>
       </div>
 
+      {/* LTI Explanation */}
+      <Card className="glass-card border-border/50 border-l-4 border-l-primary">
+        <CardContent className="p-6">
+          <h2 className="text-2xl font-bold mb-3 gradient-text">
+            What is Learning Transferability Index (LTI)?
+          </h2>
+          <p className="text-muted-foreground leading-relaxed">
+            LTI measures your ability to apply learned concepts to novel situations and different domains. 
+            High LTI indicates deep understanding beyond memorization. These challenges help build your 
+            capacity to transfer knowledge across subjects and real-world applications.
+          </p>
+        </CardContent>
+      </Card>
+
       {/* Active Challenges */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {[

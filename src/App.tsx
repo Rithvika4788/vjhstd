@@ -13,6 +13,7 @@ import Analytics from "./pages/Analytics";
 import Learning from "./pages/Learning";
 import Challenges from "./pages/Challenges";
 import Settings from "./pages/Settings";
+import Parent from "./pages/Parent";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -31,10 +32,11 @@ const App = () => (
             <Route path="/practice" element={<Practice />} />
             <Route path="/test" element={<Test />} />
             <Route path="/analytics" element={<Analytics />} />
-            <Route path="/learning" element={<Learning />} />
-            <Route path="/challenges" element={<Challenges />} />
-            <Route path="/settings" element={<Settings />} />
-          </Route>
+        <Route path="/learning" element={<Learning />} />
+        <Route path="/challenges" element={<Challenges />} />
+        <Route path="/parent" element={<Parent />} />
+        <Route path="/settings" element={<Settings />} />
+      </Route>
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

@@ -10,6 +10,7 @@ import {
   LogOut,
   Menu,
   Brain,
+  Users,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -33,7 +34,7 @@ const DashboardLayout = () => {
     { icon: BookOpen, label: "Practice", path: "/practice" },
     { icon: BarChart3, label: "Analytics", path: "/analytics" },
     { icon: Lightbulb, label: "Learning", path: "/learning" },
-    { icon: Trophy, label: "Challenges", path: "/challenges" },
+    { icon: Trophy, label: "Application Challenges", path: "/challenges" },
     { icon: Settings, label: "Settings", path: "/settings" },
   ];
 
@@ -88,6 +89,21 @@ const DashboardLayout = () => {
               );
             })}
           </nav>
+
+          {/* Parent Access */}
+          <div className="border-t border-border/50 pt-4 mt-4">
+            <Button
+              variant="ghost"
+              className={cn(
+                "w-full justify-start gap-3 h-12",
+                location.pathname === "/parent" && "bg-primary/10 text-primary font-semibold border-l-4 border-primary"
+              )}
+              onClick={() => navigate("/parent")}
+            >
+              <Users className="w-5 h-5" />
+              {isSidebarOpen && <span>Parent</span>}
+            </Button>
+          </div>
 
           {/* Logout Button */}
           <Button

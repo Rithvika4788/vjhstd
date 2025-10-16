@@ -6,41 +6,107 @@ const Learning = () => {
   return (
     <div className="space-y-8 animate-slide-up">
       <div>
-        <h1 className="text-4xl font-bold mb-2">Learning Resources</h1>
+        <h1 className="text-4xl font-bold mb-2">Learning & Remediation</h1>
         <p className="text-muted-foreground text-lg">
-          Personalized content based on your performance and learning gaps
+          Personalized learning paths based on your performance and cognitive patterns
         </p>
       </div>
 
-      {/* Recommended Topics */}
+      {/* Recommended Focus Areas */}
       <Card className="glass-card border-border/50">
         <CardHeader>
-          <CardTitle>Recommended for You</CardTitle>
+          <CardTitle>Recommended Focus Areas</CardTitle>
         </CardHeader>
-        <CardContent className="space-y-4">
-          {[
-            { topic: "Calculus - Integration Techniques", reason: "Low Efficiency", priority: "High" },
-            { topic: "Electromagnetism - Maxwell's Equations", reason: "High Anxiety Risk", priority: "Medium" },
-            { topic: "Organic Chemistry - Reaction Mechanisms", reason: "Low LTI", priority: "High" },
-          ].map((item, index) => (
-            <div
-              key={index}
-              className="flex items-center justify-between p-4 rounded-xl bg-secondary/20 hover:bg-secondary/30 transition-colors"
-            >
+        <CardContent className="space-y-6">
+          {/* Low Efficiency */}
+          <div className="space-y-4">
+            <div className="flex items-start gap-3">
+              <div className="p-2 rounded-lg bg-primary/20">
+                <BookOpen className="w-5 h-5 text-primary" />
+              </div>
               <div className="flex-1">
-                <div className="font-semibold mb-1">{item.topic}</div>
-                <div className="flex items-center gap-4 text-sm text-muted-foreground">
-                  <span>Reason: {item.reason}</span>
-                  <span className={`px-2 py-1 rounded ${item.priority === "High" ? "bg-destructive/20 text-destructive" : "bg-warning/20 text-warning"}`}>
-                    {item.priority} Priority
-                  </span>
+                <h3 className="font-bold text-lg text-primary mb-1">Low Efficiency - Strategy Guidance Needed</h3>
+                <p className="text-sm text-muted-foreground mb-3">
+                  <strong>Insight:</strong> You're solving these correctly but using trial-and-error methods. 
+                  Focus on learning efficient problem-solving strategies.
+                </p>
+                <div className="space-y-2">
+                  <div className="p-3 rounded-lg bg-secondary/20 hover:bg-secondary/30 transition-colors cursor-pointer">
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold">Physics: Kinematics</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </div>
+                  </div>
+                  <div className="p-3 rounded-lg bg-secondary/20 hover:bg-secondary/30 transition-colors cursor-pointer">
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold">Chemistry: Stoichiometry</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </div>
+                  </div>
                 </div>
               </div>
-              <Button variant="ghost" size="icon">
-                <ArrowRight className="w-5 h-5" />
-              </Button>
             </div>
-          ))}
+          </div>
+
+          {/* Low LTI */}
+          <div className="space-y-4">
+            <div className="flex items-start gap-3">
+              <div className="p-2 rounded-lg bg-accent/20">
+                <FileText className="w-5 h-5 text-accent" />
+              </div>
+              <div className="flex-1">
+                <h3 className="font-bold text-lg text-accent mb-1">Low LTI - Application Practice Needed</h3>
+                <p className="text-sm text-muted-foreground mb-3">
+                  <strong>Insight:</strong> You can recall facts but struggle with novel applications. 
+                  Practice real-world problem scenarios.
+                </p>
+                <div className="space-y-2">
+                  <div className="p-3 rounded-lg bg-secondary/20 hover:bg-secondary/30 transition-colors cursor-pointer">
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold">Math: Calculus Applications</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </div>
+                  </div>
+                  <div className="p-3 rounded-lg bg-secondary/20 hover:bg-secondary/30 transition-colors cursor-pointer">
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold">Biology: Genetics</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* High Anxiety Risk */}
+          <div className="space-y-4">
+            <div className="flex items-start gap-3">
+              <div className="p-2 rounded-lg bg-warning/20">
+                <Video className="w-5 h-5 text-warning" />
+              </div>
+              <div className="flex-1">
+                <h3 className="font-bold text-lg text-warning mb-1">High Anxiety Risk - Emotional Support Needed</h3>
+                <p className="text-sm text-muted-foreground mb-3">
+                  <strong>Insight:</strong> Score drops significantly when stress is detected. 
+                  Practice with stress management techniques.
+                </p>
+                <div className="space-y-2">
+                  <div className="p-3 rounded-lg bg-secondary/20 hover:bg-secondary/30 transition-colors cursor-pointer">
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold">Mathematics: Complex Problems</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </div>
+                  </div>
+                  <div className="p-3 rounded-lg bg-secondary/20 hover:bg-secondary/30 transition-colors cursor-pointer">
+                    <div className="flex items-center justify-between">
+                      <span className="font-semibold">Timed Practice Mode</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </CardContent>
       </Card>
 
