@@ -21,12 +21,15 @@ const DashboardLayout = () => {
   const location = useLocation();
   const { toast } = useToast();
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [userName, setUserName] = useState("Student");
 
   useEffect(() => {
     const isAuth = localStorage.getItem("isAuthenticated");
     if (!isAuth) {
       navigate("/auth");
     }
+    const name = localStorage.getItem("userName") || "Student";
+    setUserName(name);
   }, [navigate]);
 
   const menuItems = [
@@ -64,7 +67,7 @@ const DashboardLayout = () => {
               <Brain className="w-6 h-6 text-white" />
             </div>
             {isSidebarOpen && (
-              <span className="text-xl font-bold gradient-text">AI-DAS</span>
+              <span className="text-xl font-bold gradient-text">NeetJEEt</span>
             )}
           </div>
 
@@ -135,8 +138,8 @@ const DashboardLayout = () => {
               <Menu className="w-5 h-5" />
             </Button>
             <div className="flex items-center gap-4">
-              <div className="text-sm text-muted-foreground">
-                Last login: Today, 9:30 AM
+              <div className="text-sm font-medium">
+                Welcome back, <span className="gradient-text">{userName}</span>
               </div>
             </div>
           </div>

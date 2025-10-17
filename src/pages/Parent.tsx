@@ -2,8 +2,15 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { AlertTriangle, TrendingUp, Clock, BookOpen, Target, ArrowUp } from "lucide-react";
 import { LineChart, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
+import { useEffect, useState } from "react";
 
 const Parent = () => {
+  const [userName, setUserName] = useState("Student");
+
+  useEffect(() => {
+    const name = localStorage.getItem("userName") || "Student";
+    setUserName(name);
+  }, []);
   const stressData = [
     { week: "Week 1", stress: 8, optimal: 35, confused: 5 },
     { week: "Week 2", stress: 12, optimal: 32, confused: 8 },
@@ -23,7 +30,7 @@ const Parent = () => {
       <div>
         <h1 className="text-4xl font-bold mb-2">Parent Dashboard</h1>
         <p className="text-muted-foreground text-lg">
-          Monitor Alex's well-being, performance, and learning insights
+          Monitor {userName}'s well-being, performance, and learning insights
         </p>
       </div>
 
@@ -37,7 +44,7 @@ const Parent = () => {
             <div className="flex-1">
               <CardTitle className="mb-2">Well-being Insight</CardTitle>
               <p className="text-muted-foreground">
-                Alex spent <span className="font-bold text-warning">15% of test time</span> in high-stress/confusion state this week. 
+                {userName} spent <span className="font-bold text-warning">15% of test time</span> in high-stress/confusion state this week. 
                 This is slightly above the healthy threshold of 10%.
               </p>
               <Button variant="outline" className="mt-4">
@@ -176,7 +183,7 @@ const Parent = () => {
               <div className="flex-1">
                 <h4 className="font-semibold text-primary mb-2">Strategy Guidance Recommended</h4>
                 <p className="text-sm text-muted-foreground">
-                  Alex is solving problems correctly in Physics but using inefficient trial-and-error methods. 
+                  {userName} is solving problems correctly in Physics but using inefficient trial-and-error methods. 
                   Focus on teaching problem-solving strategies rather than more practice problems.
                 </p>
               </div>

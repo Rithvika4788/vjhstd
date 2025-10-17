@@ -13,7 +13,7 @@ const Landing = () => {
           {/* Logo & Brand */}
           <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full glass-card">
             <Brain className="w-8 h-8 text-primary" />
-            <h1 className="text-3xl font-bold gradient-text">AI-DAS</h1>
+            <h1 className="text-3xl font-bold gradient-text">NeetJEEt</h1>
           </div>
 
           {/* Hero Title */}

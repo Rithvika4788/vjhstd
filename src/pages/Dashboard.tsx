@@ -16,10 +16,13 @@ interface SubjectData {
 const Dashboard = () => {
   const navigate = useNavigate();
   const [examType, setExamType] = useState<"JEE" | "NEET">("JEE");
+  const [userName, setUserName] = useState("Student");
 
   useEffect(() => {
     const type = localStorage.getItem("examType") as "JEE" | "NEET" || "JEE";
+    const name = localStorage.getItem("userName") || "Student";
     setExamType(type);
+    setUserName(name);
   }, []);
 
   const jeeSubjects: SubjectData[] = [
@@ -42,7 +45,7 @@ const Dashboard = () => {
       <div className="glass-card rounded-2xl p-8 bg-gradient-to-r from-primary/10 via-accent/10 to-primary/10">
         <div className="flex items-center justify-between flex-wrap gap-4">
           <div>
-            <h1 className="text-4xl font-bold mb-2">Welcome back, Alex! 👋</h1>
+            <h1 className="text-4xl font-bold mb-2">Welcome back, {userName}! 👋</h1>
             <p className="text-muted-foreground text-lg">
               Ready to continue your {examType} preparation journey?
             </p>

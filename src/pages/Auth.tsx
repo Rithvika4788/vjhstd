@@ -12,10 +12,16 @@ const Auth = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const [examType, setExamType] = useState<"JEE" | "NEET">("JEE");
+  const [userName, setUserName] = useState("");
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    // Store exam type in localStorage
+    const form = e.target as HTMLFormElement;
+    const nameInput = form.querySelector<HTMLInputElement>("#login-name");
+    const name = nameInput?.value || "Student";
+    
+    // Store user data in localStorage
+    localStorage.setItem("userName", name);
     localStorage.setItem("examType", examType);
     localStorage.setItem("isAuthenticated", "true");
     
@@ -31,7 +37,12 @@ const Auth = () => {
 
   const handleSignup = (e: React.FormEvent) => {
     e.preventDefault();
-    // Store exam type in localStorage
+    const form = e.target as HTMLFormElement;
+    const nameInput = form.querySelector<HTMLInputElement>("#name");
+    const name = nameInput?.value || "Student";
+    
+    // Store user data in localStorage
+    localStorage.setItem("userName", name);
     localStorage.setItem("examType", examType);
     localStorage.setItem("isAuthenticated", "true");
     
@@ -52,9 +63,9 @@ const Auth = () => {
         <div className="text-center mb-8">
           <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full glass-card mb-4">
             <Brain className="w-8 h-8 text-primary" />
-            <h1 className="text-3xl font-bold gradient-text">AI-DAS</h1>
+            <h1 className="text-3xl font-bold gradient-text">NeetJEEt</h1>
           </div>
-          <h2 className="text-2xl font-bold mb-2">Welcome to NEETJEE</h2>
+          <h2 className="text-2xl font-bold mb-2">Welcome to NeetJEEt</h2>
           <p className="text-muted-foreground">
             Continue to login and resume your preparation
           </p>
@@ -75,6 +86,15 @@ const Auth = () => {
 
               <TabsContent value="login">
                 <form onSubmit={handleLogin} className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="login-name">Full Name</Label>
+                    <Input
+                      id="login-name"
+                      type="text"
+                      placeholder="Alex Johnson"
+                      required
+                    />
+                  </div>
                   <div className="space-y-2">
                     <Label htmlFor="email">Email</Label>
                     <Input
